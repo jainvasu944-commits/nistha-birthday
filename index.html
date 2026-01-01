@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Birthday Surprise</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    width:90%;
+    max-width:400px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    display:none;
+}
+
+.box.active{display:block;}
+
+button{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    margin-top:15px;
+    font-size:16px;
+}
+
+input{
+    padding:10px;
+    width:80%;
+    border-radius:10px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+
+#privacy{
+    position:fixed;
+    inset:0;
+    background:white;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div class="box active" id="lock">
+    <h2>🔒 Private Surprise</h2>
+    <p>Enter password</p>
+    <input id="pass" placeholder="password">
+    <br>
+    <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- SLIDE 1 -->
+<div class="box" id="s1">
+    <h2>Hi Nistha 🌸</h2>
+    <p>I made something small for you 😊</p>
+    <button onclick="go('s2')">Next ➜</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="box" id="s2">
+    <h2>🎂 Happy Birthday</h2>
+    <p>Wishing you a day full of smiles ✨</p>
+    <button onclick="go('s3')">Next ➜</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="box" id="s3">
+    <h2>🎉 Thank You</h2>
+    <p>Hope this made you smile 🤍</p>
+    <button onclick="share()">🔗 Share</button>
+</div>
+
+<!-- PRIVACY LOCK -->
+<div id="privacy">
+    <h2>🤫 Keep Privacy</h2>
+    <p>This page is private.</p>
+</div>
+
+<script>
+function unlock(){
+    if(document.getElementById("pass").value.toLowerCase()==="vasu"){
+        document.getElementById("lock").classList.remove("active");
+        document.getElementById("s1").classList.add("active");
+    }else{
+        alert("Wrong password");
+    }
+}
+
+function go(id){
+    document.querySelectorAll(".box").forEach(b=>b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function share(){
+    document.querySelectorAll(".box").forEach(b=>b.classList.remove("active"));
+    document.getElementById("privacy").style.display="flex";
+}
+</script>
+
+</body>
+</html>
